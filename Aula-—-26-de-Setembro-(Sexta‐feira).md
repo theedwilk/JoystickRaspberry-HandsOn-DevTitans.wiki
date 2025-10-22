@@ -2,7 +2,7 @@
 
 # **Hardware**
 
-Durante a aula, foi desenvolvido o protótipo físico do joystick, conectando o ESP32 aos botões e joystick analógico. Essa etapa representa a base de hardware do projeto final, servindo de ponto de partida para a integração com o software e o driver de Kernel no Raspberry Pi.
+Foi desenvolvido o protótipo físico do joystick, conectando o ESP32 aos botões e joystick analógico. Essa etapa representa a base de hardware do projeto final, servindo de ponto de partida para a integração com o software e o driver de Kernel no Raspberry Pi.
 Este  é o protótipo do joystick desenvolvido, demonstra a conexão entre o ESP32 e os botões físicos do controle.
 O circuito foi projetado no Fritzing e tem como finalidade permitir a leitura dos comandos do joystick que serão posteriormente integrados ao Raspberry Pi.
 
