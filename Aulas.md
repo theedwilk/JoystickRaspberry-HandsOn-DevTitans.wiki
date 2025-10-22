@@ -1,3 +1,3 @@
 O que foi desenvolvidos nas aulas
 
-[[Aulas/24 09 (Quarta‐feira)]]
+[[Aulas/Aula — 24 de Setembro (Quarta‐feira)]]
