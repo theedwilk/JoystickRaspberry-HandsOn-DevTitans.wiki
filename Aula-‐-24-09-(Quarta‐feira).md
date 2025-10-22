@@ -1,3 +1,4 @@
+[[Aulas/Aula ‐ 24 09 (Quarta‐feira)]]
 ### **Aula — 24/09 (Quarta-feira)**
 
 Nesta aula foi desenvolvida a base funcional do **firmware.ino** e **shieldInitConfig.h**. O objetivo principal foi ler os eixos analógicos do joystick e sete botões, detectar mudanças significativas e enviar atualizações pela porta Serial. Isso permite reduzir tráfego e ruído, mantendo respostas reativas.
