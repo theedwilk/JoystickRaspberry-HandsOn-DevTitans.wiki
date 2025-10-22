@@ -86,8 +86,8 @@ Executa continuamente:
 * Envia o pacote (sendJoystickData)
 * Espera 50 ms antes da próxima leitura
 
-### **Histórico de versões**
-| Data  | Alteração |
-|--------|------------|
-| 29/09  | Criação da versão base (`firmware.ino`) — leitura simples e logs individuais |
-| 24/11  | Atualização para `ControlJoystick02.ino` — envio de array binário + debounce + D-Pad analógico |
+### **Histórico**
+|Alteração |
+|--------|
+|Criação da versão base (`firmware.ino`) — leitura simples e logs individuais |
+|Atualização para `ControlJoystick02.ino` — envio de array binário + debounce + D-Pad analógico |
