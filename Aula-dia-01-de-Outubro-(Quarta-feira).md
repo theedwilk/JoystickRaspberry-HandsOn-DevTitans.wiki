@@ -1,12 +1,10 @@
-Em continuidade as atividades desenvolvidas, foi desenvolvidos três arquivos para auxiliar na integração ao sistema. 
+Em continuidade as atividades desenvolvidas, foi desenvolvidos dois arquivos para auxiliar na integração ao sistema. 
 
 1. nesjoy-overlay.dts — define o Device Tree Overlay, descrevendo ao sistema operacional (Linux) quais pinos GPIO estão conectados ao joystick.
 
 2. Makefile.txt — define as regras de compilação, instalação e carregamento do módulo do kernel nesjoy_gpiod.ko, responsável por controlar o joystick via GPIO.
 
 Esses arquivos permitem que o hardware (joystick físico) seja reconhecido pelo software do kernel Linux, criando uma interface estável e modular entre o dispositivo e o sistema.
-
-3. 
 
 **Objetivo**
 
