@@ -6,28 +6,28 @@ O que foi desenvolvidos nas aulas
 
 [[Aula — 29 de Setembro (Segunda‐feira)]]
 
-[[Aula dia 01 de Outubro (Quarta-feira)]]
+[[Aula — 01 de Outubro (Quarta-feira)]]
 
-[[Aula dia 03 de Outubro (Sexta-feira)]]
+[[Aula — 03 de Outubro (Sexta-feira)]]
 
-[[Aula dia 06 de Outubro (Segunda-feira)]]
+[[Aula — 06 de Outubro (Segunda-feira)]]
 
-[[Aula dia 08 de Outubro (Quarta-feira)]]
+[[Aula — 08 de Outubro (Quarta-feira)]]
 
-[[Aula dia 10 de Outubro (Sexta-feira)]]
+[[Aula — 10 de Outubro (Sexta-feira)]]
 
-[[Aula dia 13 de Outubro(Segunda-feira)]]
+[[Aula — 13 de Outubro(Segunda-feira)]]
 
-[[Aula dia 15 de Outubro(Quarta-feira)]]
+[[Aula — 15 de Outubro(Quarta-feira)]]
 
-[[Aula dia 17 de Outubro(Sexta-feira)]]
+[[Aula — 17 de Outubro(Sexta-feira)]]
 
-[[Aula dia 20 de Outubro(Segunda-feira)]]
+[[Aula — 20 de Outubro(Segunda-feira)]]
 
-[[Aula dia 22 de Outubro(Quarta-feira)]]
+[[Aula — 22 de Outubro(Quarta-feira)]]
 
-[[Aula dia 29 de Outubro(Quarta-feira)]]
+[[Aula — 29 de Outubro(Quarta-feira)]]
 
-[[Aula dia 31 de Outubro(Sexta-feira)]]
+[[Aula — 31 de Outubro(Sexta-feira)]]
 
-[[Aula dia 03 de Novembro(Segunda-feira)]]
+[[Aula — 03 de Novembro(Segunda-feira)]]
