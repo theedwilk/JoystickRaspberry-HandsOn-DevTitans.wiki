@@ -67,20 +67,14 @@ Problema: compatibilidade do kernel com o AOSP
 * * insmod/modprobe falhando,
 * * políticas SELinux bloqueando.
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Data | Alteração
--- | --
-29/09 | Criação da versão base (simulação / userspace: joy_driver.c).
-15/10 | Migração para módulo de kernel (joy_driver_module.c) — integração com subsistema input.
-<insira_data> | Atualização do firmware: mudança no mapeamento de pinos e alteração do formato Serial (ControlJoystick02v2.ino envia 1 byte binário + \n).
+## Histórico de versões
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+| Data   | Alteração |
+|--------|-----------|
+| 29/09  | Criação da versão base (simulação / userspace: `joy_driver.c`). |
+| 15/10  | Migração para módulo de kernel (`joy_driver_module.c`) — integração com subsistema `input`. |
+| 29/10 | Atualização do firmware: mudança no mapeamento de pinos e alteração do formato Serial (`ControlJoystick02v2.ino` envia 1 byte binário + `\n`). |
 
 
 
-
-Também foi finlaizado a intalaCão do AOSP com DRIVE no Raspberry Pi - [[Tutorial de Compilação do AOSP e Inclusão de Driver na Raspberry Pi]]
+Também foi finalizado a instalação do AOSP com DRIVE no Raspberry Pi - [[Tutorial de Compilação do AOSP e Inclusão de Driver na Raspberry Pi]]
