@@ -35,7 +35,50 @@
 - `Serial.begin(9600)`.
 - Lê **7 botões** + **eixos X e Y**.
 - Saída Serial em **texto CSV** (uma linha por leitura), formato:
-UP,RIGHT,DOWN,LEFT,START,SELECT,ANALOG,X-AXIS,Y-AXIS\n
+
+UP,RIGHT,DOWN,LEFT,START,SELECT,ANALOG,X-AXIS,Y-AXIS
+
+Exemplo de linha:  1,0,0,1,0,1,0,1,0
+
+- Debounce por software (`DEBOUNCE_MS = 25 ms`).
+- Eixos X/Y enviados como 0/1 (movimento detectado com `AXIS_EPS`).
+
+### `ControlJoystick02v2.ino` (binário compacto)
+- `Serial.begin(115200)`.
+- Lê **6 botões** (UP, RIGHT, DOWN, LEFT, START, SELECT) + eixos X, Y.
+- Compacta o estado em **1 byte** (`status`) com mapeamento:
+- bit7 = UP
+- bit6 = RIGHT
+- bit5 = DOWN
+- bit4 = LEFT
+- bit3 = START
+- bit2 = SELECT
+- bit1 = X-AXIS (1 = movimento)
+- bit0 = Y-AXIS (1 = movimento)
+- Envia:
+```cpp
+Serial.write(status);
+Serial.write('\n'); // 0x0A como sincronizador
+
+Problema: compatibilidade do kernel com o AOSP
+
+* Situação: ao integrar o driver no AOSP (Raspberry)
+* * símbolos não encontrados ao carregar módulo,
+* * insmod/modprobe falhando,
+* * políticas SELinux bloqueando.
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Data | Alteração
+-- | --
+29/09 | Criação da versão base (simulação / userspace: joy_driver.c).
+15/10 | Migração para módulo de kernel (joy_driver_module.c) — integração com subsistema input.
+<insira_data> | Atualização do firmware: mudança no mapeamento de pinos e alteração do formato Serial (ControlJoystick02v2.ino envia 1 byte binário + \n).
+
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 
 
