@@ -56,16 +56,15 @@ Exemplo de linha:  1,0,0,1,0,1,0,1,0
 - bit1 = X-AXIS (1 = movimento)
 - bit0 = Y-AXIS (1 = movimento)
 - Envia:
-```cpp
-Serial.write(status);
-Serial.write('\n'); // 0x0A como sincronizador
+> *  Serial.write(status);
+> *  Serial.write('\n'); // 0x0A como sincronizador
 
 Problema: compatibilidade do kernel com o AOSP
 
 * Situação: ao integrar o driver no AOSP (Raspberry)
-* * símbolos não encontrados ao carregar módulo,
-* * insmod/modprobe falhando,
-* * políticas SELinux bloqueando.
+> * símbolos não encontrados ao carregar módulo,
+> * insmod/modprobe falhando,
+> * políticas SELinux bloqueando.
 
 ## Histórico de versões
 
