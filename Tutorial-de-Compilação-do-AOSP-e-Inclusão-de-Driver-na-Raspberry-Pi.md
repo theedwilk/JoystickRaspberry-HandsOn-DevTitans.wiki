@@ -15,6 +15,7 @@ Através deste guia, você aprenderá a:
 **Fonte**
 * [Link](https://github.com/raspberry-vanilla/android_local_manifest/tree/android-16.0?tab=readme-ov-file): Raspberry Vanilla AOSP Manifest
 * Branch: android-16.0
+* Bruno Solimões
 
 **Passos**
 - Criar uma nova pasta para o aosp da raspberry:
