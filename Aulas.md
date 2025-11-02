@@ -26,4 +26,8 @@ O que foi desenvolvidos nas aulas
 
 [[Aula dia 22 de Outubro(Quarta-feira)]]
 
+[[Aula dia 29 de Outubro(Quarta-feira)]]
 
+[[Aula dia 31 de Outubro(Sexta-feira)]]
+
+[[Aula dia 03 de Novembro(Segunda-feira)]]
