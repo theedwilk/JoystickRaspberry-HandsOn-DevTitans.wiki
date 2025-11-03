@@ -114,3 +114,10 @@ O firmware mais antigo (24/09) era simples e baseado em Serial textual:
 
 ## Histórico / Changelog (resumido)
 
+Data | Alteração
+-- | --
+24/09 | Versão base: Serial textual (CSV / CHAVE:VALOR).
+29/09 | Adição de D-Pad analógico e debounce.
+15/10 | Driver kernel inicial (joy_driver_module.c) — leitura via /dev/uinput no userspace e primeiros testes.
+02/11 | Firmware atual: transmissão síncrona de 16 bits via GPIO (TX/CLK/SYNC). Início de integração com kernel AOSP/RPi.
+
