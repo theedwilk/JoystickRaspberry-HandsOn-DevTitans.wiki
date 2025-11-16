@@ -16,34 +16,34 @@ O que foi desenvolvidos nas aulas
 
 [[Aula — 10 de Outubro (Sexta-feira)]]
 
-[[Aula — 13 de Outubro(Segunda-feira)]]
+[[Aula — 13 de Outubro (Segunda-feira)]]
 
-[[Aula — 15 de Outubro(Quarta-feira)]]
+[[Aula — 15 de Outubro (Quarta-feira)]]
 
-[[Aula — 17 de Outubro(Sexta-feira)]]
+[[Aula — 17 de Outubro (Sexta-feira)]]
 
-[[Aula — 20 de Outubro(Segunda-feira)]]
+[[Aula — 20 de Outubro (Segunda-feira)]]
 
-[[Aula — 22 de Outubro(Quarta-feira)]]
+[[Aula — 22 de Outubro (Quarta-feira)]]
 
-[[Aula — 29 de Outubro(Quarta-feira)]]
+[[Aula — 29 de Outubro (Quarta-feira)]]
 
-[[Aula — 31 de Outubro(Sexta-feira)]]
+[[Aula — 31 de Outubro (Sexta-feira)]]
 
-[[Aula — 03 de Novembro(Segunda-feira)]]
+[[Aula — 03 de Novembro (Segunda-feira)]]
 
-[[Aula — 05 de Novembro(Quarta-feira)]]
+[[Aula — 05 de Novembro (Quarta-feira)]]
 
-[[Aula — 07 de Novembro(Sexta-feira)]]
+[[Aula — 07 de Novembro (Sexta-feira)]]
 
-[[Aula — 10 de Novembro(Segunda-feira)]]
+[[Aula — 10 de Novembro (Segunda-feira)]]
 
-[[Aula — 12 de Novembro(Quarta-feira)]]
+[[Aula — 12 de Novembro (Quarta-feira)]]
 
-[[Aula — 14 de Novembro(Sexta-feira)]]
+[[Aula — 14 de Novembro (Sexta-feira)]]
 
-[[Aula — 17 de Novembro(Segunda-feira)]]
+[[Aula — 17 de Novembro (Segunda-feira)]]
 
-[[Aula — 19 de Novembro(Quarta-feira)]]
+[[Aula — 19 de Novembro (Quarta-feira)]]
 
-[[Aula — 21 de Novembro(Sexta-feira)]]
+[[Aula — 21 de Novembro (Sexta-feira)]]
