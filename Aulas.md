@@ -41,6 +41,8 @@ O que foi desenvolvidos nas aulas
 [[Aula — 10 de Novembro (Segunda-feira)]]
 
 [[Aula — 12 de Novembro (Quarta-feira)]]
+ 
+ * Tutorial de Compilação Cruzada do Módulo para ARM64
 
 [[Aula — 14 de Novembro (Sexta-feira)]]
 
