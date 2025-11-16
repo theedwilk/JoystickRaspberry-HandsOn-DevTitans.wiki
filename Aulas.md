@@ -28,6 +28,8 @@ O que foi desenvolvidos nas aulas
 
 [[Aula — 29 de Outubro (Quarta-feira)]]
 
+`[[Tutorial de Compilação do AOSP e Inclusão de Driver na Raspberry Pi]]`
+
 [[Aula — 31 de Outubro (Sexta-feira)]]
 
 [[Aula — 03 de Novembro (Segunda-feira)]]
