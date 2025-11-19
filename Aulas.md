@@ -28,7 +28,11 @@ O que foi desenvolvidos nas aulas
 
 [[Aula — 15 de Outubro (Quarta-feira)]]
 
+* Fizemos a migração do driver para um módulo real de kernel, integrando-se ao subsistema de input do Linux e emitindo eventos oficiais de joystick (EV_KEY/EV_SYN). Também foi aprimorado o firmware do ESP32, agora com leitura modular, debounce, D-Pad analógico e envio estruturado dos estados via Serial. Essa evolução unifica hardware e software, preparando o joystick para uso real no Linux e em jogos/emuladores.
+
 [[Aula — 17 de Outubro (Sexta-feira)]]
+
+* Finalizamos o driver nesjoy_gpiod, que agora lê 11 bits do joystick via GPIO usando o protocolo NES e envia eventos reais ao subsistema de input do Linux. Ele usa uma thread contínua para ler LATCH/CLOCK/DATA e reportar teclas como BTN_A, DPAD, START etc. Com o overlay do Device Tree, o driver é detectado automaticamente no boot e funciona como um joystick completo em /dev/input/eventX.
 
 [[Aula — 20 de Outubro (Segunda-feira)]]
 
@@ -36,25 +40,36 @@ O que foi desenvolvidos nas aulas
 
 [[Aula — 29 de Outubro (Quarta-feira)]]
 
+ * O firmware foi atualizado com novo mapeamento de pinos e dois formatos de saída: uma versão CSV (ControlJoystick02.ino) e outra compacta em 1 byte binário (ControlJoystick02v2.ino). A versão v2 envia 6 botões + eixos X/Y em um único byte, otimizando a comunicação Serial. Também surgiram problemas de compatibilidade ao integrar o driver no AOSP devido a símbolos de kernel e políticas SELinux.
  * [[Tutorial de Compilação do AOSP e Inclusão de Driver na Raspberry Pi]]
 
 [[Aula — 31 de Outubro (Sexta-feira)]]
 
+* O firmware de passou a transmitir uma palavra síncrona de 16 bits via GPIO (TX/CLK/SYNC), substituindo totalmente a antiga saída Serial textual. Cada frame inclui estados de botões e D-Pad, enviados bit a bit conforme a sincronização do driver Linux, que lê os pulsos de clock e gera eventos input. Essa mudança viabiliza a integração direta com o kernel AOSP/Raspberry Pi, alinhando firmware e driver no mesmo protocolo.
+
 [[Aula — 03 de Novembro (Segunda-feira)]]
 
+* Na aula foi montado o protótipo completo do joystick no protoboard e testados dois firmwares no ESP32 — a versão bit-banged de 16 bits (02/11) e a versão otimizada por mudança de estado (ControlJoystick02.ino). Também foi testado o módulo de kernel joy_driver_module.c.save, que recebeu os bits via GPIO e gerou eventos EV_KEY confirmados pelo evtest.
+
 [[Aula — 05 de Novembro (Quarta-feira)]]
+
+* Na aula, foi demonstrado o protótipo final: o ESP32 enviando estados do joystick e o driver de kernel recebendo e convertendo em eventos EV_KEY. O evtest confirmou todos os botões e direções, e o Android reconheceu o dispositivo como um gamepad virtual. O vídeo registrado mostra o joystick funcionando em tempo real.
 
 [[Aula — 07 de Novembro (Sexta-feira)]]
 
 [[Aula — 10 de Novembro (Segunda-feira)]]
 
 [[Aula — 12 de Novembro (Quarta-feira)]]
+
+ * A compilação cruzada do módulo para ARM64 envolve instalar o compilador aarch64-linux-gnu, baixar e compilar o kernel Linux 6.12.48, e então compilar o módulo ajustando o KDIR para o diretório do kernel. Após gerar o .ko, ele é copiado para o AOSP e incluído na imagem final.
  
  * Tutorial de Compilação Cruzada do Módulo para ARM64
 
 [[Aula — 14 de Novembro (Sexta-feira)]]
 
 [[Aula — 17 de Novembro (Segunda-feira)]]
+
+* Avançamos a integração completa ESP32 → Driver → AOSP, com o Android reconhecendo o joystick e capturando eventos em jogos. Surgiram problemas no D-Pad analógico devido à ordem dos bits e ruído dos eixos, levando a ajustes no firmware (reordenação dos botões, novo mapeamento do D-Pad e envio somente quando houver mudança). Próximos passos incluem alinhar o mapeamento firmware/driver e recalibrar os eixos analógicos.
 
 [[Aula — 19 de Novembro (Quarta-feira)]]
 
