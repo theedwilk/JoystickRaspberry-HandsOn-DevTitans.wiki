@@ -16,7 +16,7 @@ O que foi desenvolvidos nas aulas
 
 * Criamos o nesjoy-overlay.dts, que mapeia os pinos GPIO do joystick no Device Tree do Linux, e o Makefile, que compila e carrega o módulo do kernel nesjoy_gpiod.ko. Esses arquivos permitem que o sistema reconheça o joystick no boot e associe automaticamente o driver correto. Com isso, o hardware passa a se integrar ao kernel de forma modular, configurável e sem necessidade de recompilar o kernel.
 
-[[Aulas — 10 a 15 de Outubro (Sexta- feira a Quarta-feira)]]
+[[Aulas — 10 a 15 de Outubro (Sexta-feira a Quarta-feira)]]
 
 * Fizemos a migração do driver para um módulo real de kernel, integrando-se ao subsistema de input do Linux e emitindo eventos oficiais de joystick (EV_KEY/EV_SYN). Também foi aprimorado o firmware do ESP32, agora com leitura modular, debounce, D-Pad analógico e envio estruturado dos estados via Serial. Essa evolução unifica hardware e software, preparando o joystick para uso real no Linux e em jogos/emuladores.
 
