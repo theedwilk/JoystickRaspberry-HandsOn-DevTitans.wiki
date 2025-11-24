@@ -10,42 +10,40 @@ Fonte:
 
 ## Como funciona a comunicação ESP32 ↔ Raspberry Pi
 
-**1.** O Candidato Mais Provável: SPI com linha "Ready" ou "Busy"
+**1.** SPI com linha "Ready" ou "Busy"
 
-No mundo dos sistemas embarcados (seus interesses em drivers Linux e Raspberry Pi se encaixam aqui), isso é muito comum ao lidar com periféricos que são mais lentos que a CPU (como módulos de rádio LoRa, chips Ethernet ou Flash).
+Durante o desenvolvimento foi tentada a implementaçãodo protocolo SPI onde se us dois pinos, um de dados e um de clock. O dispositivo Iniciador emite um pulso de clock por meio do pino, o pulso é capturado por uma interrupção pelo dispositivo alvo e começa a leitura do bit enviado pelo pino de dados. Esse processo se repete por toda a leitura dos 2 bytes de dados
 
-O protocolo padrão SPI não tem mecanismo de "espera". O Mestre joga o clock e o Escravo tem que acompanhar. Se o Escravo precisar processar dados, ele perde o sincronismo. Para resolver isso, adiciona-se o terceiro fio que você descreveu:
+O protocolo padrão SPI não tem mecanismo de "espera". O Iniciador joga o clock e o Alvo tem que acompanhar. Se o Alvo precisar processar dados, ele perde o sincronismo. Para resolver isso, adiciona-se um terceiro fio:
 
-* Fio 1 (Clock): SCLK (Gerado pelo Mestre).
+* Fio 1 (Clock): SCLK (Gerado pelo Iniciador).
 
-* Fio 2 (Dados): MOSI (Master Out Slave In).
+* Fio 2 (Dados): MOSI ("Master" Out "Slave" In).
 
 * Fio 3 (Notificação): Geralmente chamado de BUSY, DRDY (Data Ready) ou INT.
 
 Como funciona na prática (Exemplo de Driver):
 
-**1.** O Mestre (sua CPU) quer enviar dados.
+**1.** O Iniciador quer enviar dados.
 
     * Antes de ativar o Clock, o driver verifica o estado do pino BUSY (o 3º fio).
     * Se o pino estiver em nível lógico alto (ou baixo, dependendo da lógica), significa "Estou ocupado, espere".
 
-**2.** O Mestre fica em loop esperando o pino ser liberado.
+**2.** O Iniciador fica em loop esperando o pino ser liberado.
 
-    * Assim que o Escravo libera o pino, o Mestre inicia o Clock e o envio de dados.
-
-**Nota Técnica**: Em muitos drivers Linux (Device Tree), você define um pino GPIO como interrupção para essa função. O kernel "dorme" a thread de envio até que esse pino sinalize que o dispositivo está pronto.
+    * Assim que o Alvo libera o pino, o Iniciador inicia o Clock e o envio de dados.
 
 ---
 
 **Interpretação técnica aplicada ao nosso projeto**
 
-* A ESP32 atua como **Slave**
+* A ESP32 atua como **Iniciador**
 
-* A Raspberry Pi / Kernel atua como **Master**
+* A Raspberry Pi / Kernel atua como **Alvo**
 
 * A linha SYNC funciona como **DRDY / BUSY**
 
-* O Clock (CLK) só é ativado quando a ESP32 sinaliza estar pronta
+* O Clock (CLK) só é ativado quando a Raspberry sinaliza estar pronta
 
 * Isso garante transmissão de bits sincronizada e confiável
 
@@ -57,7 +55,7 @@ Como funciona na prática (Exemplo de Driver):
 
 **Função**: É o tradutor entre o Kernel e o Android. Ele mapeia os ScanCodes (valores numéricos brutos emitidos pelo seu driver Linux) para os KeyCodes (constantes lógicas usadas pela API do Android).
 
-**Exemplo Crítico**: Converte o evento 304 (que é o BTN_SOUTH/0x130 do seu driver) para BUTTON_A, garantindo que o botão "A" do controle seja entendido semanticamente como um botão de confirmação de jogo, e não uma tecla genérica.
+**Exemplo Crítico**: Converte o evento 304  BTN_SOUTH/0x130) para BUTTON_A, garantindo que o botão "A" do controle seja entendido semanticamente como um botão de confirmação de jogo, e não uma tecla genérica.
 
 
 **2.** Arquivo Input Device Configuration (`.idc`)
@@ -67,7 +65,7 @@ Configurações Chave:
 
  * keyboard.layout: Vincula explicitamente este dispositivo ao arquivo `.kl` acima.
 
- * device.internal = 0: Informa que é um periférico externo (importante para a lógica de atribuição de jogadores).
+ * device.internal = 0: Informa que é um periférico externo.
 
  * keyboard.orientationAware = 0: Impede que os eixos do controle mudem se a tela do Android girar.
 
@@ -90,14 +88,14 @@ Essa configuração garante que, ao reiniciar o framework ou o dispositivo, o An
 
 **Interpretação técnica aplicada ao projeto**
 
-* O Kernel interpreta os bits do controle
+* O Driver interpreta os bits do controle e emites eventos ao kernel
 
-* O Android não usa esses bits diretamente
+* O Android não usa esses eventos diretamente
 
 * O Android precisa saber:
 
-   * “Esse bit significa BOTÃO A”
-   * “Esse bit significa ANALÓGICO ESQUERDO CIMA”
+   * “Esse evento significa BOTÃO A”
+   * “Esse evento significa ANALÓGICO ESQUERDO CIMA”
 
 * Isso é feito pelo `.kl`
 
