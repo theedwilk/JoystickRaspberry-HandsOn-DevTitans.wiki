@@ -1,6 +1,6 @@
-# Comunicação ESP32 ↔ Raspberry Pi e Integração com Android (.kl / .idc)
+# Comunicação ESP32 ↔ Raspberry Pi e Integração com Android (**.kl** / `.idc`)
 
-Nesta aula documentamos como funciona a comunicação elétrica entre o ESP32 e o Raspberry Pi, e como o Android traduz os eventos do driver para eventos de controle de jogo usando arquivos .kl e .idc.
+Nesta aula documentamos como funciona a comunicação elétrica entre o ESP32 e o Raspberry Pi, e como o Android traduz os eventos do driver para eventos de controle de jogo usando arquivos `.kl` e `.idc`.
 
 Fonte: 
 
@@ -51,21 +51,21 @@ Como funciona na prática (Exemplo de Driver):
 
 ---
 
-## Integração com Android — .kl e .idc
+## Integração com Android — `.kl` e `.idc`
 
-**1.** Arquivo Key Layout (.kl)
+**1.** Arquivo Key Layout (`.kl`)
 
 **Função**: É o tradutor entre o Kernel e o Android. Ele mapeia os ScanCodes (valores numéricos brutos emitidos pelo seu driver Linux) para os KeyCodes (constantes lógicas usadas pela API do Android).
 
 **Exemplo Crítico**: Converte o evento 304 (que é o BTN_SOUTH/0x130 do seu driver) para BUTTON_A, garantindo que o botão "A" do controle seja entendido semanticamente como um botão de confirmação de jogo, e não uma tecla genérica.
 
 
-**2.** Arquivo Input Device Configuration (.idc)
+**2.** Arquivo Input Device Configuration (`.idc`)
 **Função**: Define o comportamento e a classificação do dispositivo.
 
 Configurações Chave:
 
- * keyboard.layout: Vincula explicitamente este dispositivo ao arquivo .kl acima.
+ * keyboard.layout: Vincula explicitamente este dispositivo ao arquivo `.kl` acima.
 
  * device.internal = 0: Informa que é um periférico externo (importante para a lógica de atribuição de jogadores).
 
@@ -78,8 +78,8 @@ Devido ao bloqueio do bootloader (Verity enabled), não foi possível escrever n
 
 Caminhos Utilizados:
 
- * .kl enviado para: /data/system/devices/keylayout/Vendor_1234_Product_5678.kl
- * .idc enviado para: /data/system/devices/idc/Vendor_1234_Product_5678.idc
+ * .kl enviado para: `/data/system/devices/keylayout/Vendor_1234_Product_5678.kl`
+ * .idc enviado para: `/data/system/devices/idc/Vendor_1234_Product_5678.idc`
 
 
 **Permissões**: Foi aplicado o comando chmod 644 em ambos os arquivos. Isso é obrigatório, pois o processo do sistema (InputManagerService) roda com um usuário diferente e precisa de permissão de leitura (Read) nesses arquivos para carregar as configurações do seu driver.
@@ -99,7 +99,7 @@ Essa configuração garante que, ao reiniciar o framework ou o dispositivo, o An
    * “Esse bit significa BOTÃO A”
    * “Esse bit significa ANALÓGICO ESQUERDO CIMA”
 
-* Isso é feito pelo .kl
+* Isso é feito pelo `.kl`
 
 Depois:
 
@@ -107,12 +107,12 @@ Depois:
 
    * controle? teclado? mouse? sensor?
 
-* Isso é feito pelo .idc
+* Isso é feito pelo `.idc`
 
 Finalmente:
 
-* Como não podemos editar /system por causa do Android Verified Boot
+* Como não podemos editar `/system` por causa do Android Verified Boot
 
-* Instalamos os arquivos em /data/system/devices/
+* Instalamos os arquivos em `/data/system/devices/`
 
 
