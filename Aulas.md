@@ -12,7 +12,7 @@ O que foi desenvolvidos nas aulas
 
 * O principal objetivo foi desenvolver o firmware ControlJoystick02.ino, trazendo debounce, leitura analógica, geração de D-Pad e envio estruturado dos estados do joystick via Serial. O código lê 7 botões, eixos X/Y e converte o movimento analógico em direções digitais, formando um array completo com 11 valores. Essa versão aprimora o firmware anterior, tornando o joystick mais estável e adequado para integração com o Raspberry Pi.
 
-[[Aula — 01 de Outubro (Quarta-feira)]]
+[[Aula — 01 a 08 de Outubro (Quarta-feira a Quarta-feira)]]
 
 * Criamos o nesjoy-overlay.dts, que mapeia os pinos GPIO do joystick no Device Tree do Linux, e o Makefile, que compila e carrega o módulo do kernel nesjoy_gpiod.ko. Esses arquivos permitem que o sistema reconheça o joystick no boot e associe automaticamente o driver correto. Com isso, o hardware passa a se integrar ao kernel de forma modular, configurável e sem necessidade de recompilar o kernel.
 
