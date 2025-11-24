@@ -16,16 +16,6 @@ O que foi desenvolvidos nas aulas
 
 * Criamos o nesjoy-overlay.dts, que mapeia os pinos GPIO do joystick no Device Tree do Linux, e o Makefile, que compila e carrega o módulo do kernel nesjoy_gpiod.ko. Esses arquivos permitem que o sistema reconheça o joystick no boot e associe automaticamente o driver correto. Com isso, o hardware passa a se integrar ao kernel de forma modular, configurável e sem necessidade de recompilar o kernel.
 
-[[Aula — 03 de Outubro (Sexta-feira)]]
-
-[[Aula — 06 de Outubro (Segunda-feira)]]
-
-[[Aula — 08 de Outubro (Quarta-feira)]]
-
-[[Aula — 10 de Outubro (Sexta-feira)]]
-
-[[Aula — 13 de Outubro (Segunda-feira)]]
-
 [[Aula — 15 de Outubro (Quarta-feira)]]
 
 * Fizemos a migração do driver para um módulo real de kernel, integrando-se ao subsistema de input do Linux e emitindo eventos oficiais de joystick (EV_KEY/EV_SYN). Também foi aprimorado o firmware do ESP32, agora com leitura modular, debounce, D-Pad analógico e envio estruturado dos estados via Serial. Essa evolução unifica hardware e software, preparando o joystick para uso real no Linux e em jogos/emuladores.
@@ -33,10 +23,6 @@ O que foi desenvolvidos nas aulas
 [[Aula — 17 de Outubro (Sexta-feira)]]
 
 * Finalizamos o driver nesjoy_gpiod, que agora lê 11 bits do joystick via GPIO usando o protocolo NES e envia eventos reais ao subsistema de input do Linux. Ele usa uma thread contínua para ler LATCH/CLOCK/DATA e reportar teclas como BTN_A, DPAD, START etc. Com o overlay do Device Tree, o driver é detectado automaticamente no boot e funciona como um joystick completo em /dev/input/eventX.
-
-[[Aula — 20 de Outubro (Segunda-feira)]]
-
-[[Aula — 22 de Outubro (Quarta-feira)]]
 
 [[Aula — 29 de Outubro (Quarta-feira)]]
 
@@ -55,15 +41,11 @@ O que foi desenvolvidos nas aulas
 
 * Na aula, foi demonstrado o protótipo final: o ESP32 enviando estados do joystick e o driver de kernel recebendo e convertendo em eventos EV_KEY. O evtest confirmou todos os botões e direções, e o Android reconheceu o dispositivo como um gamepad virtual. O vídeo registrado mostra o joystick funcionando em tempo real.
 
-[[Aula — 07 de Novembro (Sexta-feira)]]
-
 [[Aula — 12 de Novembro (Quarta-feira)]]
 
  * A compilação cruzada do módulo para ARM64 envolve instalar o compilador aarch64-linux-gnu, baixar e compilar o kernel Linux 6.12.48, e então compilar o módulo ajustando o KDIR para o diretório do kernel. Após gerar o .ko, ele é copiado para o AOSP e incluído na imagem final.
  
  * Tutorial de Compilação Cruzada do Módulo para ARM64
-
-[[Aula — 14 de Novembro (Sexta-feira)]]
 
 [[Aula — 17 de Novembro (Segunda-feira)]]
 
