@@ -27,7 +27,7 @@ Como funciona na prática (Exemplo de Driver):
 **1.** O Iniciador quer enviar dados.
 
     * Antes de ativar o Clock, o driver verifica o estado do pino BUSY (o 3º fio).
-    * Se o pino estiver em nível lógico alto (ou baixo, dependendo da lógica), significa "Estou ocupado, espere".
+    * Se o pino estiver em nível lógico alto, significa "Estou ocupado, espere".
 
 **2.** O Iniciador fica em loop esperando o pino ser liberado.
 
