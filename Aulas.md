@@ -41,7 +41,7 @@ O que foi desenvolvidos nas aulas
 
 * Na aula, foi demonstrado o protótipo final: o ESP32 enviando estados do joystick e o driver de kernel recebendo e convertendo em eventos EV_KEY. O evtest confirmou todos os botões e direções, e o Android reconheceu o dispositivo como um gamepad virtual. O vídeo registrado mostra o joystick funcionando em tempo real.
 
-[[Aula — 12 de Novembro (Quarta-feira)]]
+[[Aulas — 12 e 14 de Novembro (Quarta-feira e Sexta-feira)]]
 
  * A compilação cruzada do módulo para ARM64 envolve instalar o compilador aarch64-linux-gnu, baixar e compilar o kernel Linux 6.12.48, e então compilar o módulo ajustando o KDIR para o diretório do kernel. Após gerar o .ko, ele é copiado para o AOSP e incluído na imagem final.
  
