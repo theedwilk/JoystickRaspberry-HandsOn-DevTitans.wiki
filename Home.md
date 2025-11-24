@@ -9,4 +9,6 @@ Welcome to the JoystickRaspberry-HandsOn-DevTitans wiki!
 
 3. [**Tutorial de Compilação Cruzada do Módulo para ARM64**](https://github.com/theedwilk/JoystickRaspberry-HandsOn-DevTitans/wiki/Aula-%E2%80%94-12-de-Novembro-%28Quarta-feira%29)
 
-4. [**Aulas**](https://github.com/theedwilk/JoystickRaspberry-HandsOn-DevTitans/wiki/Aulas)
+4. [Comunicação ESP32, Raspberry Pi e Integração com Android](https://github.com/theedwilk/JoystickRaspberry-HandsOn-DevTitans/wiki/Aula-%E2%80%94-19-de-Novembro-(Quarta-feira))
+
+5. [**Aulas**](https://github.com/theedwilk/JoystickRaspberry-HandsOn-DevTitans/wiki/Aulas)
