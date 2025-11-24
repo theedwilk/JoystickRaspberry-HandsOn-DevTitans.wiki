@@ -37,7 +37,7 @@ O que foi desenvolvidos nas aulas
 
 * Na aula foi montado o protótipo completo do joystick no protoboard e testados dois firmwares no ESP32 — a versão bit-banged de 16 bits (02/11) e a versão otimizada por mudança de estado (ControlJoystick02.ino). Também foi testado o módulo de kernel joy_driver_module.c.save, que recebeu os bits via GPIO e gerou eventos EV_KEY confirmados pelo evtest.
 
-[[Aula — 05 de Novembro (Quarta-feira)]]
+[[Aulas — 05 a 07 de Novembro (Quarta-feira e Sexta-feira)]]
 
 * Na aula, foi demonstrado o protótipo final: o ESP32 enviando estados do joystick e o driver de kernel recebendo e convertendo em eventos EV_KEY. O evtest confirmou todos os botões e direções, e o Android reconheceu o dispositivo como um gamepad virtual. O vídeo registrado mostra o joystick funcionando em tempo real.
 
