@@ -86,3 +86,33 @@ Caminhos Utilizados:
 
 Essa configuração garante que, ao reiniciar o framework ou o dispositivo, o Android reconheça seu driver GPIO como um Gamepad Xbox funcional.
 
+---
+
+**Interpretação técnica aplicada ao projeto**
+
+* O Kernel interpreta os bits do controle
+
+* O Android não usa esses bits diretamente
+
+* O Android precisa saber:
+
+   * “Esse bit significa BOTÃO A”
+   * “Esse bit significa ANALÓGICO ESQUERDO CIMA”
+
+* Isso é feito pelo .kl
+
+Depois:
+
+* O Android precisa saber o tipo do dispositivo
+
+   * controle? teclado? mouse? sensor?
+
+* Isso é feito pelo .idc
+
+Finalmente:
+
+* Como não podemos editar /system por causa do Android Verified Boot
+
+* Instalamos os arquivos em /data/system/devices/
+
+
