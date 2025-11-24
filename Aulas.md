@@ -20,7 +20,7 @@ O que foi desenvolvidos nas aulas
 
 * Fizemos a migração do driver para um módulo real de kernel, integrando-se ao subsistema de input do Linux e emitindo eventos oficiais de joystick (EV_KEY/EV_SYN). Também foi aprimorado o firmware do ESP32, agora com leitura modular, debounce, D-Pad analógico e envio estruturado dos estados via Serial. Essa evolução unifica hardware e software, preparando o joystick para uso real no Linux e em jogos/emuladores.
 
-[[Aula — 17 de Outubro (Sexta-feira)]]
+[[Aulas — 17 a 22 de Outubro (Sexta-feira a Quarta-feira)]]
 
 * Finalizamos o driver nesjoy_gpiod, que agora lê 11 bits do joystick via GPIO usando o protocolo NES e envia eventos reais ao subsistema de input do Linux. Ele usa uma thread contínua para ler LATCH/CLOCK/DATA e reportar teclas como BTN_A, DPAD, START etc. Com o overlay do Device Tree, o driver é detectado automaticamente no boot e funciona como um joystick completo em /dev/input/eventX.
 
