@@ -57,8 +57,6 @@ O que foi desenvolvidos nas aulas
 
 [[Aula — 07 de Novembro (Sexta-feira)]]
 
-[[Aula — 10 de Novembro (Segunda-feira)]]
-
 [[Aula — 12 de Novembro (Quarta-feira)]]
 
  * A compilação cruzada do módulo para ARM64 envolve instalar o compilador aarch64-linux-gnu, baixar e compilar o kernel Linux 6.12.48, e então compilar o módulo ajustando o KDIR para o diretório do kernel. Após gerar o .ko, ele é copiado para o AOSP e incluído na imagem final.
