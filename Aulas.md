@@ -60,3 +60,5 @@ O que foi desenvolvidos nas aulas
 * Nessa aula realizamos uma análise das principais dificuldades encontradas durante o desenvolvimento do joystick integrado ao AOSP rodando no Raspberry Pi, bem como as soluções adotadas.
 
 [[Aula — 24 de Novembro (Segunda-feira)]]
+
+* Nessa aula finalizamos os slides e realizamos a apresentação preliminar interna do projeto. Recebemos feedback sobre a apresentação.
